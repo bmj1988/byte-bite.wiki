@@ -1,0 +1,1 @@
+![Byte-Byte Db Schema](https://i.gyazo.com/dc06a446da20916517a3a5dcd5ffaa7e.png)
