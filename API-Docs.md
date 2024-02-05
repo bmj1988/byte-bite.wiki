@@ -1,8 +1,6 @@
 # Byte Bite
 ## Uber Eats Clone Group Project For a/A
 
-![byte_bite_schema](https://dbdiagram.io/d/ByteBite-65baeb97ac844320ae2ce895)
-
 ## USER AUTHENTICATION/AUTHORIZATION
 
 ### All endpoints that require authentication
