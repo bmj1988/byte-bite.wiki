@@ -524,32 +524,59 @@ Deletes an existing restaurant.
 
     ## MENU ITEMS
 
+    ### Get Menu Item Details By Id
+    * Authentication: false
+    * Authorization: false
+    * Request
+        * Method: GET
+        * Res
+        ```json 
+        {
+         "id": 1,
+         "name": "burger",
+         "description": "a juicy burger",
+         "price": 4.99,
+         "resaturantId": 1
+        }
+
+     * Error response: Couldn't find a Menu Item with the specified id
+     * Status Code: 404
+     * Headers:
+     * Content-Type: application/json
+     * Body:
+
+        ```json
+         {
+           "message": "restaurant couldn't be found"
+         }
+        ```
+
     ### Create a Menu Item
     Add a menu item to an existing restaurant that the current user owns.
 
-* Require Authentication: true
-* Require proper authorization: restaurant that menu item belongs to must belong to the current user
-* Request
-  * Method: POST
-  * URL: /restaurants/:restaurant_id/menu_items/
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+     * Require Authentication: true
+     * Require proper authorization: restaurant that menu item belongs to must belong to the current user
+     * Request
+       * Method: POST
+       * URL: /restaurants/:restaurant_id/menu_items/
+       * Headers:
+       * Content-Type: application/json
+      * Body:
 
-    ```json
-    {
-      "restaurant_id": 1,
-      "name": "burger",
-      "image": "burgers.com/juicy.jpg",
-      "price": 4.99
-    }
-    ```
+      ```json
+      {
+        "restaurant_id": 1,
+        "name": "burger",
+        "image": "burgers.com/juicy.jpg",
+        "price": 4.99
+      }
+      ```
 
     * Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+       * Status Code: 200
+       * Headers:
+       * Content-Type: application/json
+       * Body:
 
     ```json
     {
