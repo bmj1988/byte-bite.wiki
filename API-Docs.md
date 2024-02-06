@@ -1,5 +1,5 @@
 # Byte Bite
-## Uber Eats Clone Group Project For a/A
+Uber Eats Clone Group Project For a/A
 
 ## USER AUTHENTICATION/AUTHORIZATION
 
