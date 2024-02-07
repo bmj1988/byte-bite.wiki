@@ -251,15 +251,17 @@ user's information.
                 "id": "1",
                 "name": "McDonald's",
                 "address": "123 Fake St",
-                "phone": "111-111-1111",
+                "image": "image.url",
                 "categoryId": 1,
+                "starRating": 4.5,
                 },
                 {
                 "id": "2",
                 "name": "Taco Bell",
                 "address": "345 Fake St",
-                "phone": "222-222-2222",
+                "image": "image.url",
                 "categoryId": 1,
+                "starRating": 4.5
                 }]
 
             }
@@ -287,7 +289,6 @@ Returns the details of a restaurant including MenuItems
       "address": "123 Fake St",
       "city": "San Francisco",
       "state": "California",
-      "country": "United States of America",
       "lat": 37.7645358,
       "lng": -122.4730327,
       "name": "McDonald's",
@@ -344,7 +345,7 @@ Creates and returns a new restaurant.
       "address": "123 Fake St",
       "city": "San Francisco",
       "state": "California",
-      "country": "United States of America",
+      "image": "image/url.jpg",
       "lat": 37.7645358,
       "lng": -122.4730327,
       "name": "mcDonald's",
@@ -419,7 +420,7 @@ Updates and returns an existing restaurant.
       "address": "123 Fake St",
       "city": "San Francisco",
       "state": "California",
-      "country": "United States of America",
+      "image": "image/url.jpg"
       "lat": 37.7645358,
       "lng": -122.4730327,
       "name": "McDonald's",
@@ -441,7 +442,7 @@ Updates and returns an existing restaurant.
       "address": "123 Fake St",
       "city": "San Francisco",
       "state": "California",
-      "country": "United States of America",
+      "image": "image/url.jpg",
       "lat": 37.7645358,
       "lng": -122.4730327,
       "name": "McDonald's",
@@ -465,7 +466,7 @@ Updates and returns an existing restaurant.
         "address": "Street address is required",
         "city": "City is required",
         "state": "State is required",
-        "country": "Country is required",
+        "image": "image/url.jpg",
         "lat": "Latitude is not valid",
         "lng": "Longitude is not valid",
         "name": "Name must be less than 50 characters",
