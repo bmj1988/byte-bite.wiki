@@ -1006,7 +1006,7 @@ Return all the orders that the current user has made.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: users/:currentUserId/orders
+  * URL: api/users/:currentUserId/orders
   * Body: none
 
 * Successful Response
@@ -1020,36 +1020,10 @@ Return all the orders that the current user has made.
       "orders": [
         {
           "id": 1,
-          "restaurant_id": 1,
           "restaurant": {
             "id": 1,
-            "ownerId": 1,
-            "address": "123 Fake St",
-            "city": "San Francisco",
-            "state": "California",
-            "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
             "name": "McDonald's",
-            "delivery": true,
-            "categoryId": 1,
           },
-          "Menu Items": [
-            {
-            "id": 1,
-            "restaurant_id": 1,
-            "name": "burger",
-            "image": "burgers.com/juicy.jpg",
-            "price": 3.99
-           },
-           {
-            "id": 2,
-            "restaurant_id": 1,
-            "name": "fries",
-            "image": "burgers.com/juicy.jpg",
-            "price": 1.00
-            },
-          ],
           "customer": 2,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
@@ -1058,17 +1032,18 @@ Return all the orders that the current user has made.
     }
     ```
 
-### Get all orders for a restaurant based on the restaurant's id
+### Get details of an Order by id
 
-Return all the orders for a restaurant specified by id.
+Return the details of an order with the correct ID
 
 * Require Authorization: true
+* Require Authentication: true
 * Request
   * Method: GET
-  * URL: restaurant/:restaurant_id/orders
+  * URL: api/orders/:orderId
   * Body: none
 
-* Successful Response: If you ARE the owner of the restaurant.
+* Successful Response:
   * Status Code: 200
   * Headers:
     * Content-Type: application/json
@@ -1123,40 +1098,31 @@ Return all the orders for a restaurant specified by id.
     }
     ```
 
-### Create a Order from a restaurant based on the restaurant's id
+### Submit an Order
 
-Create and return a new order from a restaurant specified by id.
+Create a new Byte Bite order.
 
 * Require Authentication: true
 * Require proper authorization: restaurant must NOT belong to the current user
 * Request
   * Method: POST
-  * URL: restaurants/:restaurant_id/reviews
+  * URL: api/orders/
   * Body:
 
     ```json
-           {
-          "User": {
-            "id": 2,
-            "firstName": "John",
-            "lastName": "Smith"
-          },
-          "Menu Items": [
+        { "menu_items": [
             {
-            "id": 1,
-            "restaurant_id": 1,
-            "price": 3.99
+            "menu_item_id": 1,
+            "quantity": 1
            },
            {
-            "id": 2,
-            "restaurant_id": 1,
-            "price": 1.00
-            },
-
+            "menu_item_id": 1,
+            "quantity": 1
+           },
           ],
           "id": 1,
           "restaurant_id": 1,
-          "customer": 2,
+          "user_id": 2,
           "price": 4.99,
         }
     ```
@@ -1171,30 +1137,15 @@ Create and return a new order from a restaurant specified by id.
     {
       "id": 1,
       "restaurant_id": 1,
-      "customer": 2,
-      "driver": 3,
+      "user_id": 2,
+      "driver": "Jimmy",
       "status": "created",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
     ```
 
-* Error response: Body validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Bad Request",
-      "errors": {
-        "endDate": "endDate cannot be on or before startDate"
-      }
-    }
-    ```
-
-* Error response: Couldn't find a restaurant with the specified id
+* Error response: Restaurant not found
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1202,45 +1153,33 @@ Create and return a new order from a restaurant specified by id.
 
     ```json
     {
-      "message": "restaurant couldn't be found"
+      "error": "Could not find a restaurant by that id"
     }
     ```
 
-* Error response: Order conflict
-  * Status Code: 403
+* Error response: Couldn't find a menu item with the specified id
+  * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "message": "Sorry, this restaurant is already booked for the specified dates",
-      "errors": {
-        "startDate": "Start date conflicts with an existing order",
-        "endDate": "End date conflicts with an existing order"
-      }
+      "error": "Menu item could not be found"
     }
     ```
 
-### Cancel an Order
+### Delete an Order
 
-Update and return an existing order.
+Remove an order from order history.
 
 * Require Authentication: true
 * Require proper authorization: Order must belong to the current user
 * Request
-  * Method: PUT
-  * URL: users/:currentUserId/orders
+  * Method: DELETE
+  * URL: users/:currentUserId/orders/:orderId
   * Headers:
     * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20"
-    }
-    ```
 
 * Successful Response
   * Status Code: 200
@@ -1250,13 +1189,7 @@ Update and return an existing order.
 
     ```json
     {
-      "id": 1,
-      "restaurant_id": 1,
-      "userId": 2,
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "msg":"Successfully Deleted"
     }
     ```
 
